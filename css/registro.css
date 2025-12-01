@@ -1,0 +1,218 @@
+body {
+    font-family: 'Arial', sans-serif !important;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: url('https://plus.unsplash.com/premium_photo-1706548911842-7162d4bd2c98?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8Z2FsbGVyeXxlbnwwfHwwfHx8MA%3D%3D') no-repeat center center;
+    background-size: cover;
+    color: white;
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 0;
+}
+
+.register-container {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    color: #333;
+}
+
+.register-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.register-header h1 {
+    margin: 0;
+    color: white;
+    font-weight: 600;
+    font-size: 28px;
+}
+
+.register-header p {
+    margin: 10px 0 0;
+    color: white;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: white;
+}
+
+.input-group input {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #9348db;
+    box-shadow: 0 0 0 2px rgba(147, 72, 219, 0.2);
+}
+
+.error-message {
+    color: #e74c3c;
+    font-size: 13px;
+    height: 18px;
+}
+
+.hint {
+    color: white;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.register-button {
+    background-color: #9348db;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.register-button:hover {
+    background-color: #8239c7;
+}
+
+.login-section {
+    text-align: center;
+    margin-top: 25px;
+    color: white;
+    font-size: 14px;
+}
+
+.login-button {
+    background: none;
+    border: none;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 5px;
+    margin-top: 5px;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.login-button:hover {
+    color: #b77feb;
+    text-decoration: none;
+}
+
+/* Efectos responsivos */
+@media (max-width: 480px) {
+    .register-container {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    
+    body {
+        align-items: flex-start;
+        padding-top: 40px;
+    }
+}
+/* Barra superior con carrusel */
+.top-bar {
+    background-color: #051D3B;
+    color: white;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    height: 40px; /* Altura fija para mejor control */
+    display: flex;
+    align-items: center; /* Centra verticalmente todo el contenido */
+}
+
+.carousel-container {
+    display: inline-block;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.carousel-content {
+    display: inline-flex; /* Cambiado a flex para mejor alineación */
+    align-items: center; /* Centra verticalmente los elementos */
+    white-space: nowrap;
+    animation: scroll-left 25s linear infinite;
+    padding: 0; /* Eliminamos el padding para controlar la altura desde .top-bar */
+    height: 100%; /* Ocupa toda la altura disponible */
+}
+
+.carousel-content span {
+    display: inline-flex; /* Flex para alinear icono y texto */
+    align-items: center; /* Centra verticalmente icono y texto */
+    margin: 0 85px;
+    font-size: 15px;
+    vertical-align: middle;
+    height: 100%; /* Ocupa toda la altura disponible */
+}
+
+/* Estilos para los SVG */
+.hh33, .hh335 {
+    width: 16px;
+    height: 16px;
+    margin-right: 5px; /* Espacio entre icono y texto */
+    vertical-align: middle;
+    position: relative;
+    top: -1px; /* Ajuste fino de posición vertical */
+}
+
+.hh335 {
+    width: 18px;
+    height: 18px;
+}
+
+.highlight {
+    color: #FFD700;
+    font-weight: bold;
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}

@@ -1,0 +1,1563 @@
+
+/* Título principal */
+.titulo1 {
+    font-size: 58px;
+    margin-left: 30px;
+    margin-top: 90px;
+    color: white !important;
+    text-align: center;
+    position: relative;
+
+}
+.titulo2 {
+    font-size: 30px;
+    margin-left: 30px;
+    margin-top: 40px;
+    margin-bottom: 30px;
+    color: #ffffff;
+    text-align: center;
+    position: relative;
+
+}
+
+/* Subrayado animado */
+.animated-underline {
+    position: relative;
+    display: inline-block;
+}
+
+.animated-underline::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 8px;
+    bottom: -5px;
+    left: 0;
+    background-color: #b19cd9;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    animation: underline-animation 2s infinite alternate;
+    border-radius: 4px;
+}
+
+@keyframes underline-animation {
+    0% {
+        transform: scaleX(0);
+        transform-origin: bottom right;
+    }
+    50% {
+        transform: scaleX(1);
+        transform-origin: bottom right;
+        background-color: #b19cd9;
+    }
+    51% {
+        transform-origin: bottom left;
+    }
+    100% {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+        background-color: #800080;
+    }
+}
+/* HEADER */
+ /* Estilos generales */
+ body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    background-color: #f8f9fa;
+    padding-top: 40px;
+}
+
+/*Header*/
+/* Barra superior con carrusel */
+.top-bar {
+    background-color: #051D3B;
+    color: white;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-left: 0px;
+    margin-right: -20px;
+}
+
+.carousel-container {
+    display: inline-block;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.carousel-content {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll-left 25s linear infinite;
+    padding: 10px 0;
+}
+
+.carousel-content span {
+    display: inline-block;
+    margin: 0 85px;
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+.highlight {
+    color: #FFD700;
+    font-weight: bold;
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Contenedor principal */
+.container {
+    margin-top: 40px;
+    padding: 20px;
+    max-width: 2000px;
+    margin-left: -30px;
+    margin-right: -30px;
+    max-height: 500px;
+    position: relative;
+    overflow: hidden;
+    background-color: #000;
+}
+
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://blog.uber-cdn.com/cdn-cgi/image/width=2160,quality=80,onerror=redirect,format=auto/wp-content/uploads/2019/02/6-galer%C3%ADas-de-arte-en-Quito-para-quienes-buscan-inspiraci%C3%B3n-art%C3%ADstica-1024x512.png');
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+    animation: slideBackground 16s infinite;
+    opacity: 0.5; /* Transparencia aumentada para fondo más claro */
+}
+
+.container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://obolostudio.com/wp-content/uploads/2024/06/image.png');
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+    opacity: 0;
+    animation: slideBackground2 16s infinite;
+    opacity: 0.5; /* Transparencia aumentada para fondo más claro */
+}
+
+@keyframes slideBackground {
+    0%, 45% { opacity: 0.5; }
+    50%, 95% { opacity: 0; }
+    100% { opacity: 0.5; }
+}
+
+@keyframes slideBackground2 {
+    0%, 45% { opacity: 0; }
+    50%, 95% { opacity: 0.5; }
+    100% { opacity: 0.5; }
+}
+
+/* Encabezado con logo y acciones */
+.header-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.logo img {
+    height: 190px !important;
+    width: auto !important;
+    max-width: none !important;  
+    padding: 10px;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.logo {
+    order: 2;
+    flex-grow: 2; /* Más espacio para el logo */
+    text-align: center;
+}
+
+.search {
+    order: 1;
+    margin-left: 330px; /* Menos margen */
+}
+
+.user-actions {
+    order: 3;
+    margin-right: 330px; /* Menos margen */
+}
+
+.logo img:hover {
+    transform: scale(1.05);
+}
+
+
+
+.search, .user-actions {
+    display: flex;
+    align-items: center;
+    z-index: 1;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.user-actions {
+    gap: 20px;
+}
+
+.icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.icon-button:hover {
+    transform: scale(1.1);
+}
+
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Asegurar que el contenido sea legible sobre las imágenes */
+.header-nav * {
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Menú principal - Estilo como en la imagen */
+/* Menú principal relativo con diseño centrado */
+.main-menu {
+    position: relative;                        /* Posición relativa a su flujo normal */
+    top: 50px;                                 /* Empuja el menú 50px hacia abajo */
+    left: 0;
+    right: 0;
+    width: 90%;                                /* Ocupa el 90% del ancho disponible */
+    max-width: 1200px;                         /* Limita el ancho máximo */
+    margin: 0 auto 20px auto;                  /* Centrado y con margen inferior */
+    background-color: rgba(0, 0, 0, 0.85);     /* Fondo oscuro semitransparente */
+    padding: 15px 0;                           /* Espaciado interno vertical */
+    border-radius: 8px;                        /* Bordes redondeados */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Sombra para dar profundidad */
+    z-index: 999;                              /* Encima de otros elementos normales */
+}
+
+/* Media query: tablets y móviles grandes */
+@media (max-width: 1024px) {
+    .main-menu {
+        width: 95%;                            /* Ocupa más ancho en pantallas más pequeñas */
+        top: 30px;                             /* Menor separación superior */
+        padding: 12px 0;                       /* Reduce un poco el padding */
+    }
+}
+
+/* Media query: móviles */
+@media (max-width: 767px) {
+    .main-menu {
+        width: 98%;                            /* Casi todo el ancho */
+        top: 20px;                             /* Menor separación arriba */
+        padding: 10px 0;                       /* Padding reducido */
+        border-radius: 4px;                    /* Menos borde redondeado */
+    }
+}
+
+/* Media query: móviles muy pequeños */
+@media (max-width: 400px) {
+    .main-menu {
+        width: 98%;
+        top: 10px;
+        padding: 8px 0;
+        border-radius: 2px;
+    }
+}
+
+
+
+.menu-list {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 30px;
+}
+
+.menu-list li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.menu-list li a:hover {
+    color: #FFD700;
+    background-color: rgba(255, 215, 0, 0.1);
+}
+
+/*stivky menu*/
+/* Header sticky */
+.sticky-header {
+    position: fixed;
+    top: -100px;
+    left: 0;
+    width: 100%;
+    background-color: rgba(5, 29, 59, 0.98);
+    z-index: 1000;
+    transition: top 0.4s ease-out;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sticky-header.visible {
+    top: 0;
+}
+
+.sticky-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 50px;
+    max-width: 1400px;
+    margin: 0 auto;
+    
+}
+
+.sticky-search {
+    order: 1;
+}
+
+.sticky-logo {
+    order: 2;
+}
+
+.sticky-menu {
+    order: 3;
+   
+}
+
+.sticky-actions {
+    order: 4;
+}
+
+.sticky-logo img {
+    height: 45px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.sticky-logo img:hover {
+    transform: scale(1.05);
+}
+
+.sticky-search button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.sticky-menu ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 15px;
+}
+
+.sticky-menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s;
+    padding: 5px 10px;
+    border-radius: 4px;
+    
+}
+
+.sticky-menu a:hover {
+    color: #FFD700;
+    background-color: rgba(255, 215, 0, 0.1);
+}
+
+.sticky-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.sticky-actions .icon-button {
+    padding: 5px;
+    transition: all 0.3s;
+}
+
+.sticky-actions .icon-button:hover {
+    transform: scale(1.15);
+    opacity: 0.9;
+}
+
+/* Título principal */
+.titulo1 {
+    font-size: 58px;
+    margin-left: 30px;
+    margin-top: 0px;
+    color: #051D3B;
+    text-align: center;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+a {
+    color: white !important;
+    text-decoration: none !important;
+}
+
+a:hover {
+    color:  #FFD700 !important;
+    text-decoration: none !important;
+}
+
+.inicio100{
+    margin-left: -15px;
+}
+/* Media Queries para Responsividad */
+
+/* Pantallas grandes (desktops, 1200px y más) */
+@media (min-width: 1200px) {
+    .container {
+        height: 650px;
+    }
+    
+    .logo img {
+        height: 150px;
+    }
+}
+
+/* Pantallas medianas (tablets, 768px a 1199px) */
+@media (max-width: 1199px) {
+    .search {
+        margin-left: 150px;
+    }
+    
+    .user-actions {
+        margin-right: 150px;
+    }
+    
+    .carousel-content span {
+        margin: 0 40px;
+        font-size: 14px;
+    }
+    
+    .main-menu ul {
+        gap: 20px;
+    }
+    
+    .main-menu li a {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+    
+    .sticky-content {
+        padding: 10px 30px;
+    }
+}
+
+/* Pantallas pequeñas (móviles en landscape, 576px a 767px) */
+@media (max-width: 767px) {
+    .header-nav {
+        flex-direction: column;
+        padding: 10px 0;
+    }
+    
+    .logo {
+        order: 1;
+        margin-bottom: 15px;
+    }
+    
+    .search {
+        order: 2;
+        margin-left: 0;
+        margin-bottom: 15px;
+    }
+    
+    .user-actions {
+        order: 3;
+        margin-right: 0;
+    }
+    
+    .logo img {
+        height: 100px;
+        margin-top: 40px;
+    }
+    
+    .container {
+        height: 500px;
+        padding: 10px;
+    }
+    
+    .carousel-content span {
+        margin: 0 20px;
+        font-size: 12px;
+    }
+    
+    .main-menu {
+        width: 95%;
+        padding: 10px;
+        margin-bottom: 400px;
+    }
+    
+    .main-menu ul {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+    
+    .main-menu li a {
+        font-size: 12px;
+        padding: 5px 8px;
+    }
+    
+    .sticky-content {
+        padding: 10px 15px;
+        flex-wrap: wrap;
+    }
+    
+    .sticky-search {
+        order: 1;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    
+    .sticky-logo {
+        order: 2;
+    }
+    
+    .sticky-menu {
+        order: 4;
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    .sticky-actions {
+        order: 3;
+    }
+    
+    .sticky-menu ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+    
+    .sticky-menu a {
+        font-size: 12px;
+        padding: 3px 6px;
+    }
+}
+
+
+
+/* Ajustes para pantallas muy estrechas (menos de 400px) */
+@media (max-width: 400px) {
+    .carousel-content span {
+        margin: 0 5px;
+        font-size: 9px;
+    }
+    
+    .main-menu li a {
+        font-size: 9px;
+        padding: 2px 4px;
+    }
+    
+    .logo img {
+        height: 70px;
+    }
+    
+    .container {
+        height: 350px;
+    }
+}
+
+/* Media Queries para Responsividad */
+
+/* Tablets (768px - 1024px) */
+@media (max-width: 1024px) {
+    .menu-list {
+        gap: 20px;
+    }
+    
+    .menu-list li a {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+    
+    .logo-img {
+        height: 100px;
+    }
+}
+
+/* Móviles grandes (576px - 767px) */
+@media (max-width: 767px) {
+    .header-nav {
+        flex-direction: column;
+        padding: 15px 5%;
+    }
+    
+    .logo {
+        order: -1;
+        margin-bottom: 15px;
+    }
+    
+    .search, .user-actions {
+        justify-content: center;
+        width: 100%;
+        margin: 2px 0;
+        margin-top: -10px;
+        margin-bottom: 15px;
+    }
+    
+    .main-menu {
+        position: relative;
+        bottom: auto;
+        margin: 20px auto;
+        width: 95%;
+        border-radius: 0;
+    }
+    
+    .menu-list {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .menu-list li a {
+        font-size: 12px;
+        padding: 5px 8px;
+    }
+}
+
+/* Móviles pequeños (hasta 575px) */
+@media (max-width: 575px) {
+    .menu-list {
+        gap: 8px;
+    }
+    
+    .menu-list li a {
+        font-size: 11px;
+        padding: 4px 6px;
+    }
+    
+    .logo-img {
+        height: 80px;
+    }
+    
+    .icon-button {
+        padding: 5px;
+    }
+    
+    .user-actions {
+        gap: 15px;
+    }
+}
+/* footer */
+
+/* Footer*/
+.footer {
+    background-color: #030E2C;
+    color: white;
+    padding: 40px 20px;
+    font-family: 'Arial', sans-serif;
+    margin-top: 50px; /* Añadido margen superior para separar de las cajas */
+    margin-left: -20px;
+    margin-bottom: -20px;
+    margin-right: -20px;
+}
+  
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+    gap: 40px;
+    
+}
+  
+.footer-column {
+    flex: 1 1 200px;
+}
+
+.footer a {
+    text-decoration: none;
+    color: white;
+    transition: color 0.2s;
+}
+.footer-column h4 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 5px;
+}
+  
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+  
+.footer-column ul li {
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+  
+.footer-column ul li:hover {
+    color: #00aaff;
+}
+
+.footer a:hover {
+    color: #00aaff;
+}
+  
+.email-input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    width: 70%;
+    margin-bottom: 10px;
+}
+  
+.submit-button {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    background-color: #fff;
+    color: #030E2C;
+    cursor: pointer;
+    font-weight: bold;
+}
+  
+.submit-button:hover {
+    background-color: #00aaff;
+    color: white;
+}
+  
+.checkbox-wrapper {
+    margin-top: 10px;
+    font-size: 14px;
+}
+  
+.footer-logo {
+    text-align: center;
+    margin-top: 40px;
+}
+  
+.footer-logo img {
+    height: 80px;
+}
+
+
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Arial', sans-serif !important;
+  background-color: #f4f6f8;
+  color: #333;
+  line-height: 1.6;
+}
+
+.info-container {
+  max-width: 750px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.07);
+}
+
+.info-title {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  color: #111827;
+}
+
+.info-subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+.accordion-item {
+  border-top: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+.accordion-toggle {
+  width: 100%;
+  padding: 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  color: #1f2937;
+  transition: background 0.3s;
+}
+
+.accordion-toggle:hover {
+  background: #f9fafb;
+}
+
+.accordion-toggle.active {
+  color: #2563eb;
+}
+
+.accordion-icon {
+  margin-right: 12px;
+  transition: transform 0.3s;
+}
+
+.accordion-toggle.active .accordion-icon {
+  transform: rotate(180deg);
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  background: #f9fafb;
+  padding: 0 1.2rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.accordion-content p {
+  padding: 1rem 0;
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+/* Estilos generales */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    background-color: #f8f9fa;
+    padding-top: 40px;
+}
+
+
+/* Variables de color y tipografía */
+:root {
+    --primary-color: #6a5acd; /* Tonos morados profesionales */
+    --primary-light: #9370db;
+    --primary-dark: #483d8b;
+    --secondary-color: #f8f8ff; /* Ghost white para fondos */
+    --accent-color: #9370db; /* Coral para acentos */
+    --text-color: white;
+    --text-light: white;
+    --border-color: #e0e0e0;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --transition: all 0.3s ease;
+}
+
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.shipping-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* Encabezado */
+.shipping-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.shipping-header h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--primary-dark);
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    font-weight: 300;
+}
+
+/* Línea de tiempo de envíos */
+.shipping-timeline {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+.timeline-item {
+    flex: 1;
+    text-align: center;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.timeline-item.active .timeline-icon {
+    background-color: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+.timeline-icon {
+    width: 60px;
+    height: 60px;
+    background-color: #6a5acd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.standar{
+    width: 60px;
+    height: 60px;
+    background-color: white;
+    border-radius: 50%;
+}
+
+.tiendar{
+    width: 70px;
+    height: 60px;
+    background-color: white;
+    border-radius: 50%;
+}
+
+.express{
+    width: 70px;
+    height: 60px;
+    background-color: white;
+    border-radius: 50%;
+}
+
+.timeline-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+.pepe{
+    color: white;
+}
+.pepe1{
+    color: black !important;
+}
+
+.timeline-content p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.price-tag {
+    display: inline-block;
+    background-color: var(--primary-light);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.timeline-connector {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--border-color);
+    z-index: 0;
+}
+
+/* Tarjetas de características */
+.shipping-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.feature-card {
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.feature-card p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+/* Botones */
+button {
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.country-selector, .info-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.country-selector:hover, .info-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+.country-selector i, .info-btn i {
+    margin-left: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.country-dropdown {
+    display: none;
+    position: absolute;
+    background-color: white;
+    width: 100%;
+    max-width: 300px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 1rem;
+    margin-top: 0.5rem;
+    z-index: 10;
+}
+
+/* Interruptor de regalo */
+.gift-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.gift-toggle span {
+    margin-right: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 65px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--accent-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* FAQ */
+.shipping-faq {
+    margin-bottom: 4rem;
+}
+
+.faq-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 300;
+    color: var(--primary-dark);
+}
+
+.faq-item {
+    background-color: white;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.faq-question {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.faq-question h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.faq-question i {
+    color: var(--primary-light);
+    transition: var(--transition);
+}
+
+.faq-answer {
+    padding: 0 1.5rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.faq-answer p {
+    padding-bottom: 1.5rem;
+    color: var(--text-light);
+}
+
+.faq-item.active .faq-question i {
+    transform: rotate(45deg);
+}
+
+.faq-item.active .faq-answer {
+    max-height: 300px;
+}
+
+/* Seguimiento de pedido */
+.tracking-section {
+    background-color: white;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.tracking-section h2 {
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+    color: var(--primary-dark);
+}
+
+.tracking-form {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+.tracking-form input {
+    flex: 1;
+    padding: 0.8rem 1.2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 30px 0 0 30px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.tracking-form input:focus {
+    border-color: var(--primary-light);
+}
+
+.track-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0 1.5rem;
+    border-radius: 0 30px 30px 0;
+    font-size: 0.95rem;
+}
+
+.track-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+.tracking-result {
+    padding: 1.5rem;
+    background-color: var(--secondary-color);
+    border-radius: 8px;
+    text-align: left;
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .shipping-timeline {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .timeline-item {
+        margin-bottom: 2rem;
+        width: 100%;
+    }
+    
+    .timeline-connector {
+        display: none;
+    }
+    
+    .shipping-features {
+        grid-template-columns: 1fr;
+    }
+    
+    .tracking-form {
+        flex-direction: column;
+    }
+    
+    .tracking-form input {
+        border-radius: 30px;
+        margin-bottom: 1rem;
+    }
+    
+    .track-btn {
+        border-radius: 30px;
+        padding: 0.8rem;
+    }
+}
+
+
+ /* Estilos para el dropdown de países */
+ .country-dropdown {
+    display: none;
+    position: absolute;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.country-option {
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.country-option:hover {
+    background-color: #f5f5f5;
+}
+
+.country-selector-container {
+    position: relative;
+    margin-top: 10px;
+}
+
+.country-selector {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 15px;
+    background-color: #9370db;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.country-search {
+    padding: 8px 15px;
+    width: calc(100% - 30px);
+    border: none;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 5px;
+    outline: none;
+}
+
+.no-results {
+    padding: 10px 15px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Barra superior con carrusel */
+.top-bar {
+    background-color: #051D3B;
+    color: white;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    height: 40px; /* Altura fija para mejor control */
+    display: flex;
+    align-items: center; /* Centra verticalmente todo el contenido */
+}
+
+.carousel-container {
+    display: inline-block;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.carousel-content {
+    display: inline-flex; /* Cambiado a flex para mejor alineación */
+    align-items: center; /* Centra verticalmente los elementos */
+    white-space: nowrap;
+    animation: scroll-left 25s linear infinite;
+    padding: 0; /* Eliminamos el padding para controlar la altura desde .top-bar */
+    height: 100%; /* Ocupa toda la altura disponible */
+}
+
+.carousel-content span {
+    display: inline-flex; /* Flex para alinear icono y texto */
+    align-items: center; /* Centra verticalmente icono y texto */
+    margin: 0 85px;
+    font-size: 15px;
+    vertical-align: middle;
+    height: 100%; /* Ocupa toda la altura disponible */
+}
+
+/* Estilos para los SVG */
+.hh33, .hh335 {
+    width: 16px;
+    height: 16px;
+    margin-right: 5px; /* Espacio entre icono y texto */
+    vertical-align: middle;
+    position: relative;
+    top: -1px; /* Ajuste fino de posición vertical */
+}
+
+.hh335 {
+    width: 18px;
+    height: 18px;
+}
+
+.highlight {
+    color: #FFD700;
+    font-weight: bold;
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Fondo de la página */
+body {
+    margin: 0;
+    padding: 0;
+    background-size: cover;
+    background-image: url('../img/envios.png');
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    font-family: Arial, sans-serif; /* Añade una fuente por defecto */
+}
+/* Overlay optimizado para logística/envíos */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1900px;
+    background: rgba(0, 38, 77, 0.3); /* Azul logístico con 30% opacidad */
+    z-index: -1;
+}
+/* Contenedor principal para el contenido */
+.main-container {
+    background-color: rgba(255, 255, 255, 0.9); /* Fondo semitransparente para mejor legibilidad */
+    min-height: 100vh;
+    padding-top: 40px; /* Para compensar la barra superior fija */
+}
+
+.email-input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    width: 70%;
+    margin-bottom: 10px;
+    background-color: rgba(255, 255, 255, 0.8); /* Fondo semitransparente */
+    margin-top: 15px;
+}
+  
+.submit-button {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    background-color: #fff;
+    color: #030E2C;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+  
+.submit-button:hover {
+    background-color: #00aaff;
+    color: white;
+}
+  
+.checkbox-wrapper {
+    margin-top: 10px;
+    font-size: 14px;
+}
+  
+.footer-logo {
+    text-align: center;
+    margin-top: 40px;
+    padding-bottom: 20px;
+}
+  
+.footer-logo img {
+    height: 80px;
+}
+
+.faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    background-color: rgba(255, 255, 255, 0.85); /* Fondo semitransparente */
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Resto de tu CSS original permanece igual */
+.faq-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.faq-header h1 {
+    font-family: 'Arial', sans-serif !important;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+/* ... (todo el resto de tu CSS original) ... */
+
+/* Barra superior con carrusel */
+.top-bar {
+    background-color: rgba(5, 29, 59, 0.9); /* Fondo semitransparente */
+    color: white;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
